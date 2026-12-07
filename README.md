@@ -35,10 +35,12 @@ sandbox for exploring solution designs and producing portable diagram artifacts.
 
 1. Select an asset from the left catalog to add it to the canvas.
 2. Select a canvas node, edit its label or details in **Properties**, and choose
-   **Connect to another asset** to create a flow.
+   **Connect from a point**. Select a source connection point, the target node,
+   and a target connection point to create an arrow.
 3. Use **Arrange** to lay out connected assets in their flow direction.
 4. Choose **Open diagram** to import a native JSON or draw.io file, or **Save
-   JSON** and **Export SVG** to share the result.
+   JSON** and **Export SVG** to share the result. Save JSON before leaving the
+   page to preserve an editable copy.
 
 ## Run Locally
 
@@ -72,7 +74,14 @@ Native diagrams use JSON with `nodes` and `edges` collections. draw.io imports
 support standard `mxGraphModel` XML, direct draw.io XML, and compressed diagrams
 stored in an `mxfile`. Complex draw.io styling, containers, and custom shapes are
 imported as individual nodes where possible; their visual styling is not carried
-over to the Azure-focused canvas.
+over to the Azure-focused canvas. Compressed imports require browser support for
+the raw DEFLATE `DecompressionStream` format.
+
+The catalog is a diagramming aid, not a list of currently available service
+tiers. For example, Azure Front Door (classic) retires on March 31, 2027, and
+Azure CDN Standard from Microsoft (classic) on September 30, 2027. See
+[Microsoft's comparison and migration guidance](https://learn.microsoft.com/en-us/azure/frontdoor/front-door-cdn-comparison)
+when choosing a CDN or Front Door tier for a new design.
 
 ## Icons
 
